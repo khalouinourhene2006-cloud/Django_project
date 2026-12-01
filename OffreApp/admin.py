@@ -3,7 +3,6 @@ import csv
 from django.contrib import admin
 from django.http import HttpResponse
 
-from config.admin import admin_site
 from .models import offre
 
 
@@ -20,7 +19,7 @@ class PrixFilter(admin.SimpleListFilter):
         if self.value() =="1000_10000":
             return queryset.filter( prix__gte=1000, prix__lt=10000)
         return queryset 
-@admin.register(offre, site=admin_site)
+@admin.register(offre)
 class OffreAdmin(admin.ModelAdmin):
     actions = ("exporter_offres_csv",)
     list_display = ('entreprise', 'expedition', 'vehicule', 'prix', 'delai_jours', 'statut')

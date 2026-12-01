@@ -9,3 +9,4 @@ class OffreForm(forms.ModelForm):
         exclude = ("created_at", "updated_at")
         widgets = {
             "date_proposition": forms.DateTimeInput(attrs={"type": "datetime-local"})
+        }
